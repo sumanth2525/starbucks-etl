@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Statement ETL System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💰 Bank Statement ETL System</h1>
+            <p>Upload and process your bank statements</p>
+        </header>
+
+        <!-- Database Connection Section -->
+        <section class="card" id="db-connection-section">
+            <h2>⚙️ Database Configuration</h2>
+            <form id="db-connection-form">
+                <div class="form-group">
+                    <label for="db-server">SQL Server:</label>
+                    <input type="text" id="db-server" name="server" value="SUMANTH\SQLEXPRESS" required>
+                </div>
+                <div class="form-group">
+                    <label for="db-database">Database Name:</label>
+                    <input type="text" id="db-database" name="database" value="BankETL" required>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="use-windows-auth" checked>
+                        Use Windows Authentication
+                    </label>
+                </div>
+                <div class="form-group" id="sql-auth-fields" style="display: none;">
+                    <label for="db-username">Username:</label>
+                    <input type="text" id="db-username" name="username">
+                    <label for="db-password">Password:</label>
+                    <input type="password" id="db-password" name="password">
+                </div>
+                <button type="submit" class="btn btn-primary">Connect to Database</button>
+            </form>
+            <div id="db-status" class="status-message"></div>
+        </section>
+
+        <!-- File Upload Section -->
+        <section class="card" id="upload-section">
+            <h2>📤 Upload Bank Statement</h2>
+            <form id="upload-form" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="file-input">Choose File (CSV, Excel, or PDF):</label>
+                    <input type="file" id="file-input" name="file" accept=".csv,.xlsx,.xls,.pdf" required>
+                    <small>Supported formats: CSV, Excel (.xlsx, .xls), PDF</small>
+                </div>
+                <div class="form-group">
+                    <label for="bank-format">Bank Format:</label>
+                    <select id="bank-format" name="bank_format">
+                        <option value="auto">Auto-detect</option>
+                        <option value="chase">Chase</option>
+                        <option value="boa">Bank of America</option>
+                        <option value="wells_fargo">Wells Fargo</option>
+                        <option value="generic">Generic</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-success" id="process-btn">
+                    🚀 Process ETL
+                </button>
+            </form>
+            <div id="upload-status" class="status-message"></div>
+        </section>
+
+        <!-- Progress Section -->
+        <section class="card" id="progress-section" style="display: none;">
+            <h2>📊 Processing Status</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div id="progress-text" class="progress-text">Processing...</div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="card" id="results-section" style="display: none;">
+            <h2>✅ Results</h2>
+            <div id="results-content"></div>
+        </section>
+
+        <!-- Transactions Section -->
+        <section class="card" id="transactions-section">
+            <h2>📋 Recent Transactions</h2>
+            <button class="btn btn-secondary" onclick="loadTransactions()">Refresh</button>
+            <div id="transactions-table"></div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section class="card" id="stats-section">
+            <h2>📈 Statistics</h2>
+            <button class="btn btn-secondary" onclick="loadStats()">Refresh</button>
+            <div id="stats-content"></div>
+        </section>
+
+        <!-- ETL Logs Section -->
+        <section class="card" id="logs-section">
+            <h2>📋 ETL Run Logs</h2>
+            <button class="btn btn-secondary" onclick="loadETLLogs()">Refresh</button>
+            <div id="logs-table"></div>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
+
